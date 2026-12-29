@@ -1,0 +1,148 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { mapUrl } from "../content";
+const places = [
+  ["Mahogany Market", "/", mapUrl],
+  ["Our Lady of Lourdes Parish", "", "Our Lady of Lourdes Parish Tagaytay"],
+  ["Museo Orlina", "", "Museo Orlina Tagaytay"],
+  ["Picnic Grove", "/picnic-grove/", "Tagaytay Picnic Grove"],
+  ["People’s Park in the Sky", "/peoples-park-in-the-sky/", "People's Park in the Sky Tagaytay"],
+  ["Sky Ranch", "/sky-ranch/", "Sky Ranch Tagaytay"],
+  ["Paradizoo", "https://zoomanity.com.ph/parks/paradizoo", "Paradizoo Mendez Cavite"],
+  ["Sonya’s Garden", "https://sonyasgarden.com/contact-us/", "Sonya's Garden Alfonso Cavite"]
+];
+const letter = (i:number) => "ABCDEFGH"[i];
+const routes = [
+  { title:"Kultura", color:"#983c22", time:"4–5 oras", line:"M83 178 L132 144 L174 112",
+    intro:"Para sa mahilig sa kuwento ng lungsod. Mula sa mga kainan sa palengke, dumaan sa simbahan bago tingnan kung paano hinuhubog ng liwanag ang salamin sa museo.",
+    stops:[
+      [0,"Simula · 45–60 min","Mag-almusal ng bulalo. Itanong muna kung ilan ang kasya sa palayok at kung hiwalay ang kanin."],
+      [1,"15–35 min sa kotse · 20–30 min","Sa umaga, pumasok lamang kung bukas sa bisita. Magdamit nang maayos at huwag maglitratong makagagambala sa misa. Kusang-loob ang abuloy."],
+      [2,"15–35 min sa kotse · 45–75 min","Maglaan ng oras bago mananghalian para sa mga eskulturang salamin. Kumpirmahin ang araw ng pagbubukas, bayad at patakaran sa litrato bago bumiyahe."]
+    ],tip:"Kung grupo kayo, itanong muna sa museo kung kailangan ng takdang oras. Kapag sarado, magtagal sa palengke at kilalanin ang mga sangkap ng bulalo."},
+  { title:"Kalikasan", color:"#28603d", time:"5–6 oras", line:"M83 178 Q118 74 156 87 Q202 90 203 124 L238 67",
+    intro:"Para sa gustong maglakad sa lilim at magmasid sa pagbabago ng halaman habang paakyat sa Mt. Gonzales. Magsimula sa kanluran at tumuloy sa silangan.",
+    stops:[
+      [0,"Simula · 30–45 min","Sa umaga, hanapin ang gulay na pangbulalo. Itanong kung saan galing at alin ang bagong dating. Bilhin lang ang kayang dalhin."],
+      [3,"35–70 min sa kotse · 60–90 min","Habang malamig pa, piliin ang bukas na daang may puno. Tanungin sa pasukan ang singil at kung madulas ang mga hakbang bago bumaba."],
+      [4,"15–30 min sa kotse · 45–60 min","Bago magtanghali, tingnan ang hugis ng mga burol mula sa itaas. Alamin muna ang bayad at haba ng paakyat na lakad. Umatras kung may kidlat o makapal na ulap."]
+    ],tip:"Magbaon ng tanghalian. Tawagan muna ang dalawang parke para sa akses ng grupo at ipaayos ang sundo sa huling tarangkahan. Maglaan pa ng 45–90 min pabalik sa Mahogany."},
+  { title:"Tanaw sa lawa", color:"#165984", time:"5–7 oras", line:"M245 69 L210 132 Q161 174 91 218",
+    intro:"Para sa mga litratista. Lawa ang nasa timog ng Tagaytay kaya sa mataas na bahagi lang tayo tatanaw. Unahin ang silangan at bumalik sa kanluran habang maliwanag.",
+    stops:[
+      [4,"Simula · 40–60 min","Sa unang oras ng pagbubukas, suriin ang ulap bago magbayad. Mula sa pinahihintulutang lugar, humanap ng malawak na kuha ng kabundukan."],
+      [3,"15–30 min sa kotse · 60–90 min","Sa umaga, gamitin ang mga sanga bilang natural na kuwadro sa tanaw ng Taal. Itanong ang singil sa pagpasok at ang hiwalay na halaga ng kubo."],
+      [5,"35–75 min sa kotse · 60–90 min","Pagkatapos ng tanghalian, tingnan ang lawa mula sa bukas na bahagi ng parke. Suriin ang bayad sa pasukan at sa bawat sakay bago bumili."]
+    ],tip:"Kung galing Mahogany, idagdag ang 45–90 min papunta sa unang parke at 10–25 min pauwi mula Sky Ranch. Huwag munang magbayad para sa sakay kung tanawin lang ang habol at maulap."},
+  { title:"Kasama ang bata", color:"#743d86", time:"4–6 oras", line:"M174 112 Q170 180 83 178 L91 218",
+    intro:"Para sa pamilyang may batang mahilig sa kulay at hugis. Isang maikling pagtingin sa sining, tanghalian sa palengke at isang piling sakay ang sapat.",
+    stops:[
+      [2,"Simula · 30–45 min","Sa umaga, maghanap ng tatlong kulay sa salamin nang hindi humahawak. Itanong ang tiket para sa bata at kung puwedeng magdala ng stroller."],
+      [0,"25–55 min sa kotse · 60–75 min","Bago ang dagsa sa tanghali, humanap ng maluwag na upuan. Magtabi ng maliit na mangkok at palamigin muna ang sabaw."],
+      [5,"10–25 min sa kotse · 60–90 min","Sa hapon, sukatin muna ang bata ayon sa panuntunan ng napiling sakay. Tingnan kung bukas ito at itanong ang hiwalay na presyo bago pumila."]
+    ],tip:"Kung sa Mahogany nagsisimula, magdagdag ng 25–55 min papuntang museo. Magtakda ng tagpuan at oras ng sundo. Laktawan ang parke kung inaantok na ang bata."},
+  { title:"Bukid at hardin", color:"#855401", time:"6–8 oras kasama ang balik", line:"M83 178 Q91 114 55 61 Q12 158 24 252",
+    intro:"Para sa mahilig sa taniman. Mula Tagaytay, pumunta sa Mendez at pagkatapos ay sa Alfonso. Magkasundo sa drayber sa kabuuang bayad, paghihintay at balik bago umalis.",
+    stops:[
+      [0,"Simula · 30–45 min","Maagang ihambing ang hitsura at presyo ng mga gulay sa mga puwesto. Magtanong bago humawak o kumuha ng litrato."],
+      [6,"20–45 min sa kotse · 75–105 min","Sa umaga, maglaan ng oras sa mga taniman. Tingnan sa operator ang tiket at kung anong gawain ang kasama. Sundin ang bantay sa paligid ng mga hayop."],
+      [7,"35–70 min sa kotse · 60–90 min","Magpatala para sa tanghalian at kumpirmahin ang presyo, sangkap at kung aling bahagi ng hardin ang puwedeng pasyalan ng kumakain."]
+    ],tip:"Tawagan muna ang Sonya’s Garden bago itakda ang oras ng alis sa bukid. Kung walang mesa, bumalik para kumain sa Mahogany. Mula Alfonso, maglaan ng 35–70 min pabalik sa palengke."}
+] as const;
+const faq = [
+  ["Dalawang oras lang ang libre. Ano ang kasya?","Manatili sa Mahogany para sa bulalo at mga puwesto ng gulay. Kung mahaba ang pila, huwag nang isingit ang isa pang parke."],
+  ["Puwede bang walang kotse?","Oo. Sa New Olivarez Jeepney Terminal, itanong ang biyahe sa silangan at ang huling balik. Kumpirmahin ang bababaan bago sumakay. Hiwalay ang sakay sa Mahogany at hindi kasama sa tantiya ang paghihintay sa jeep."],
+  ["Saan titingin sa Taal kung mahamog?","Kung hamog lang, hintaying luminaw mula sa ligtas na silungan sa parke. Kung may abiso sa abo o gas, sundin ang lungsod at ipagpaliban ang ruta. Huwag bumaba sa lawa."],
+  ["Kailan bibili ng karne kung mamamasyal pa?","Sa huling balik sa palengke, kung bukas pa ang tindahan at may dala kang palamig. Kung wala, kumain na lang doon at pumili ng pasalubong na hindi kailangang palamigin."]
+];
+---
+<BaseLayout title="Mapa ng Tagaytay mula sa Mahogany Market | 5 ruta" description="Piliin ang ruta sa Tagaytay para sa bulalo, tanaw sa Taal o lakad ng pamilya. Ihambing ang oras, sakay at mga hintuan sa mapa.">
+<a class="skip-link" href="#main">Lumaktaw sa nilalaman</a>
+<header><a class="brand" href="/"><img src="/manus-storage/mahogany-logo_c1724b9f.png" width="54" height="54" alt="" /><strong>MAHOGANY</strong></a><a href="/#gabay">Mga gabay</a></header>
+<main id="main">
+<div class="opening"><div>
+<b>TAGAYTAY · CAVITE</b>
+<h1>Limang ruta sa Tagaytay mula sa Mahogany Market</h1>
+<p>Piliin muna ang gusto mong abutan bago tumawid ng lungsod. Sa silangan ang matataas na tanawan, sa kanluran ang bulalo at mga sakay. Para sa bukid, maglaan ng hiwalay na araw.</p>
+<p>Isang ruta bawat araw. Ang mga oras ay tantiyang laan para sa kotse, paghinto at pahinga mula una hanggang huling hintuan. Tingnan ang trapiko sa mapa bago umalis at magdagdag ng oras sa katapusan ng linggo.</p>
+<nav aria-label="Piliin ang ruta">{routes.map((r,i)=><a style={{"--tone":r.color}} href={"#ruta-"+i}><strong>{i+1} · {r.title}</strong><span>{r.stops.map(s=>letter(s[0])).join(" → ")}</span></a>)}</nav>
+</div>
+<figure>
+<svg viewBox="0 0 264 307" width="264" height="307" role="img" aria-labelledby="maptitle mapdesc">
+<title id="maptitle">Mga hintuan sa paligid ng Tagaytay</title>
+<desc id="mapdesc">Nasa timog ang Lawa ng Taal. Nasa hilagang-kanluran ang Mendez at timog-kanluran ang Alfonso. Tingnan ang mga titik at pagkakasunod sa talaan.</desc>
+<path fill="#c4dfe4" d="M59 307Q81 241 137 229T264 186V307Z"/>
+<path fill="none" stroke="#669ca8" d="M108 274q12 6 24 0t24 0t24 0t24 0 M152 286q10 4 20 0t20 0"/>
+<path fill="#dce4bf" d="M94 91L122 48L138 74L157 39L189 91Z"/>
+<path fill="#fffaf0" d="M145 61L157 39L173 66L158 59L152 66Z"/>
+<text x="12" y="23">↑ Hilaga</text><text x="74" y="66">Mendez</text><text x="43" y="258">Alfonso</text><text x="116" y="260">Lawa ng Taal</text>
+{routes.map(r=><path d={r.line} stroke={r.color} stroke-width="3" stroke-dasharray="6 3" fill="none"/>)}
+{[[83,178],[132,144],[174,112],[206,128],[241,68],[91,218],[55,61],[24,252]].map(([x,y],i)=><g><circle cx={x} cy={y} r="13" fill="#4a2419"/><text x={x} y={y+5} text-anchor="middle" fill="white">{letter(i)}</text></g>)}
+</svg>
+<figcaption>Gabay sa direksiyon · Walang tiyak na sukat</figcaption>
+{places.map(([name,,pin],i)=><a href={i===0?pin:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(pin)} rel="noreferrer"><b>{letter(i)}</b> {name} ↗</a>)}
+</figure></div>
+<aside><strong>Bago tumuloy sa tanawan</strong>
+<p>Sa <a href="https://wovodat.phivolcs.dost.gov.ph/bulletin/activity-tvo?bid=15349&amp;lang=en">ulat ng PHIVOLCS noong 29 Disyembre 2026</a>, nasa Antas 1 ang Taal. Huwag pumasok sa Taal Volcano Island, manatili sa lawa o mamangka roon. Kahit mula sa mataas na lugar, suriin ang <a href="https://wovodat.phivolcs.dost.gov.ph/bulletin/list-of-bulletin?page=-1&amp;vdId=580">pinakabagong ulat</a> at <a href="https://www.tagaytay.gov.ph/">abiso ng lungsod</a> bago umalis. Sundin ang mga pagsasara at utos ng paglikas.</p></aside>
+{routes.map((r,i)=><section id={"ruta-"+i} style={{"--tone":r.color}}>
+<b>0{i+1} · {r.time}</b><h2>{r.title}</h2><p>{r.intro}</p>
+<ol>{r.stops.map(([j,time,note])=><li>
+<h3>{letter(j)} · {places[j][1]?<a href={places[j][1]}>{places[j][0]}</a>:places[j][0]}</h3>
+<strong>{time}</strong><p>{note}</p></li>)}</ol>
+<p>{r.tip}</p><a href="#main">Balik sa mapa ↑</a></section>)}
+<section><h2>Bago bumiyahe</h2>
+<p>Unahin ang umaga sa karaniwang araw. Sa tag-ulan, ihanda ang <a href="/rainy-day/">plano kapag umuulan</a> at sumangguni sa <a href="https://www.pagasa.dost.gov.ph/">PAGASA</a>. Tingnan ang <a href="https://tagaytay.gov.ph/tourism">gabay sa turismo at sakayan</a> at <a href="https://tagaytay.gov.ph/contact-us">direktoryo ng lungsod</a> para sa mga parke. Para sa <a href="/taal-lake-view/">tanaw sa Taal</a>, unahin ang abiso kaysa sa iskedyul.</p>
+<p>Magdala ng maliliit na perang piso para sa jeep at palengke. Alamin muna kung tumatanggap ng kard ang kainan at kung may dagdag na singil sa serbisyo bago magbigay ng tip. Itago ang mahahalagang gamit sa harap. Sa emerhensiya, tumawag sa <a href="https://pia.gov.ph/press-release/dilgs-unified-911-saves-lives-through-faster-emergency-response/">911</a>.</p>
+<p>Kung mula sa ibang bansa, suriin ang pasaporte at kailangang visa. Magtabi ng kopya ng seguro, mga reserbasyon at mapa kahit walang signal. Suriin ang tugma ng SIM, boltahe at hugis ng saksakan sa tutuluyan. Basahin ang <a href="/commute-guide/">gabay sa pag-commute</a> at <a href="/market-hours/">oras ng palengke</a>.</p></section>
+<section><h2>Mga madalas itanong</h2>{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</section>
+</main>
+  <footer class="site-footer">
+    <div class="site-footer__brand">
+      <img src="/manus-storage/mahogany-logo_c1724b9f.png" width="84" height="84" alt="Simbolo ng Mahogany Market guide" />
+      <div><strong>MAHOGANY</strong><small>TAGAYTAY FIELD GUIDE</small></div>
+    </div>
+    <div class="site-footer__copy">
+      <p>Independenteng, hindi pang-komersiyong gabay para sa bisita. Hindi ito kaakibat ng Mahogany Beef Market & Bulalohan, City Government of Tagaytay, Department of Tourism o alinmang vendor.</p>
+      <p>Ang impormasyon ay inihambing sa pampublikong materyal ng City Government of Tagaytay, live place listing at lokal na guide. Walang bayad o komersiyal na rekomendasyon ang nilalaman nito.</p>
+    </div>
+    <div class="site-footer__legal">
+      <a href="/privacy/">Patakaran sa Privacy</a>
+      <a href="/terms/">Mga Tuntunin</a>
+      <a href="/cookies/">Cookie Settings</a>
+      <p>Mga larawan: pagmamay-ari ng kani-kanilang photographer. Ginagamit sa gabay na may attribution.</p>
+      <p>© 2026 Gabay sa Mahogany Market.</p>
+    </div>
+  </footer>
+</BaseLayout>
+<style>
+header{background:var(--mahogany);color:var(--rice);display:flex;align-items:center;justify-content:space-between;padding:12px 5%;gap:8px}
+header a,figure a,nav a,section>a{display:flex;min-height:48px;align-items:center;gap:8px}
+main{width:min(92%,1060px);margin:2rem auto;overflow-wrap:anywhere}
+.opening{display:grid;gap:2rem;align-items:center;grid-template-columns:1.5fr 1fr}
+h1,h2{font-size:clamp(2.1rem,5vw,4.6rem);line-height:1.05;margin:1rem 0;color:var(--mahogany)}
+h2{font-size:clamp(1.9rem,4vw,3rem)}
+h3{font-size:1.2rem;font-weight:800;margin:0}
+main a,header>a:last-child{text-decoration:underline;text-underline-offset:4px;font-weight:700}
+figure,aside,li{padding:1.25rem;border:1px solid var(--line);background:var(--paper);border-radius:12px}
+figure{margin:0;padding:12px}
+svg{width:100%;height:auto;max-width:350px;margin:auto;font:bold 16px Arial,sans-serif}
+figcaption{font-size:14px;text-align:center;padding:10px}
+nav a,figure a{border-top:1px solid var(--line);padding:8px 4px}
+nav a{color:var(--tone);justify-content:space-between;border-left:5px dashed;padding-left:12px;text-decoration:none;flex-wrap:wrap}
+nav span{white-space:nowrap;font-weight:bold}
+section,aside{max-width:850px;margin:2rem auto}
+section{border-top:4px solid var(--tone,var(--mahogany));padding-top:1.3rem}
+section b,li strong{color:var(--tone);font-size:15px}
+ol{list-style:decimal inside;margin:1.3rem 0}
+li{margin:.7rem 0}
+li h3{display:inline}
+li strong{display:block;margin:.4rem 0}
+p{margin:0 0 1rem}
+li p,aside p{margin:0}
+summary{min-height:48px;cursor:pointer;font-weight:bold;padding:.8rem 0;border-top:1px solid var(--line)}
+.site-footer :is(small,p,a){font-size:14px;white-space:normal}
+.site-footer a{min-height:48px;display:flex;align-items:center}
+:focus-visible{outline:3px solid #d27a37;outline-offset:2px}
+@media(max-width:760px){.opening{grid-template-columns:1fr}header{flex-wrap:wrap;font-size:14px}.brand img{width:40px;height:40px}.site-footer{grid-template-columns:1fr}.site-footer__legal{align-items:stretch}section>a{width:100%}}
+</style>
+

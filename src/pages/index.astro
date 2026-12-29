@@ -220,6 +220,7 @@ const faqSchema = {
         <h2 id="guide-title">Lahat ng gabay<br /><em>sa iisang lugar.</em></h2>
         <p>36 na focused na pahina para sa bawat tanong—mula sa pagbili ng baka, presyo ng bulalo, at pagpunta mula Maynila, hanggang sa mga planong buong araw at alternatibo kapag maulan.</p>
       </div>
+      <a href="/tagaytay-route-map/" style="display:flex;align-items:center;min-height:48px;width:100%;font-weight:800;text-decoration:underline">Mapa ng Tagaytay · Pumili sa limang ruta mula sa Mahogany Market →</a>
       {(["experience", "practical", "nearby", "itinerary"] as const).map((layerKey) => {
         const layer = TOPIC_LAYERS[layerKey];
         const items = TOPIC_SLUGS.filter((s) => TOPICS[s].layer === layerKey);
