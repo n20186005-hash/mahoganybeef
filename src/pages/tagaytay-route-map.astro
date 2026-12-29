@@ -90,6 +90,15 @@ const faq = [
 <h3>{letter(j)} · {places[j][1]?<a href={places[j][1]}>{places[j][0]}</a>:places[j][0]}</h3>
 <strong>{time}</strong><p>{note}</p></li>)}</ol>
 <p>{r.tip}</p><a href="#main">Balik sa mapa ↑</a></section>)}
+<section class="tour" aria-labelledby="tour-title">
+  <h2 id="tour-title">Mula Maynila nang may gabay</h2>
+  <p><strong>Libre ang pagpasok sa Mahogany Market.</strong> Puwede kang pumunta nang sarili at sundan ang mga ruta sa itaas. Ang binabayaran sa Viator ay ang opsiyonal na paglilibot sa Tagaytay, hindi tiket sa palengke.</p>
+  <p>Kung ayaw mong magpalipat-lipat ng sasakyan, may 6–8 oras na paglilibot na may gabay na nagsasalita ng Ingles. Kumpirmahin ang tagpuan sa Maynila o sa may SLEX sa Makati, o makipag-ayos para sa sundo. Kasama ang biyahe pabalik.</p>
+  <p>Nakalaan ang tig-2 oras sa Mahogany Market, People’s Park in the Sky at Picnic Grove. Hiwalay ang bayad sa pagpasok sa dalawang parke. May nakalistang pagkain at inumin, pero walang garantiyang bulalo ang ihahain.</p>
+  <p>Suriin sa Viator ang presyo, bakanteng petsa at patakaran sa pagkansela. Maaaring magbago ang ruta dahil sa panahon o abiso ng mga awtoridad. Sa mataas na lugar lang tatanaw sa Taal.</p>
+  <p id="tour-note"><strong>Maaaring kumita ng komisyon ang gabay na ito kung magpapareserba ka sa Viator gamit ang link na ito.</strong></p>
+  <a class="tour-link" href={"https://www.viator.com/tours/Luzon/Tagaytay-Day-Tour-Overlooking-Views/d26182-5558917P2?pid=P00339361&mcid=42383&medium=link&campaign=mahoganybeef-com"} rel="sponsored noreferrer" aria-describedby="tour-note">Tingnan ang bayad na Tagaytay day tour mula Maynila</a>
+</section>
 <section><h2>Bago bumiyahe</h2>
 <p>Unahin ang umaga sa karaniwang araw. Sa tag-ulan, ihanda ang <a href="/rainy-day/">plano kapag umuulan</a> at sumangguni sa <a href="https://www.pagasa.dost.gov.ph/">PAGASA</a>. Tingnan ang <a href="https://tagaytay.gov.ph/tourism">gabay sa turismo at sakayan</a> at <a href="https://tagaytay.gov.ph/contact-us">direktoryo ng lungsod</a> para sa mga parke. Para sa <a href="/taal-lake-view/">tanaw sa Taal</a>, unahin ang abiso kaysa sa iskedyul.</p>
 <p>Magdala ng maliliit na perang piso para sa jeep at palengke. Alamin muna kung tumatanggap ng kard ang kainan at kung may dagdag na singil sa serbisyo bago magbigay ng tip. Itago ang mahahalagang gamit sa harap. Sa emerhensiya, tumawag sa <a href="https://pia.gov.ph/press-release/dilgs-unified-911-saves-lives-through-faster-emergency-response/">911</a>.</p>
@@ -102,8 +111,8 @@ const faq = [
       <div><strong>MAHOGANY</strong><small>TAGAYTAY FIELD GUIDE</small></div>
     </div>
     <div class="site-footer__copy">
-      <p>Independenteng, hindi pang-komersiyong gabay para sa bisita. Hindi ito kaakibat ng Mahogany Beef Market & Bulalohan, City Government of Tagaytay, Department of Tourism o alinmang vendor.</p>
-      <p>Ang impormasyon ay inihambing sa pampublikong materyal ng City Government of Tagaytay, live place listing at lokal na guide. Walang bayad o komersiyal na rekomendasyon ang nilalaman nito.</p>
+      <p>Malayang gabay para sa bisita. Hindi ito kaakibat ng Mahogany Beef Market & Bulalohan, City Government of Tagaytay, Department of Tourism o alinmang vendor.</p>
+      <p>Ang impormasyon ay inihambing sa pampublikong materyal ng City Government of Tagaytay, live place listing at lokal na guide. Libre ang gabay. Maaari kaming kumita ng komisyon sa mga reserbasyon sa Viator mula sa pahina ng mga ruta.</p>
     </div>
     <div class="site-footer__legal">
       <a href="/privacy/">Patakaran sa Privacy</a>
@@ -144,5 +153,10 @@ summary{min-height:48px;cursor:pointer;font-weight:bold;padding:.8rem 0;border-t
 .site-footer a{min-height:48px;display:flex;align-items:center}
 :focus-visible{outline:3px solid #d27a37;outline-offset:2px}
 @media(max-width:760px){.opening{grid-template-columns:1fr}header{flex-wrap:wrap;font-size:14px}.brand img{width:40px;height:40px}.site-footer{grid-template-columns:1fr}.site-footer__legal{align-items:stretch}section>a{width:100%}}
+.tour { background:var(--paper); padding:clamp(16px,4vw,32px); border-radius:12px }
+.tour h2 { margin-top:0 }
+.tour .tour-link { display:flex; align-items:center; justify-content:center; width:100%; min-height:64px; padding:14px 16px; background:#4a2419; color:#fff; border-radius:8px; font-size:18px; line-height:1.35; font-weight:800; text-align:center; text-decoration:none }
+.tour .tour-link:hover { background:#2b130e; text-decoration:underline }
+.tour .tour-link:focus-visible { outline:3px solid #165984; outline-offset:4px }
 </style>
 
